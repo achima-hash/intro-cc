@@ -1,0 +1,32 @@
+# Bitácora de IA · L1 Primer contacto
+
+**Nombre:** Andrés Felipe Chima Vega (Individual)
+**Equipo / especie:** LOS ARQUILIANOS (Base 6)
+**Asistente usado:** Gemini
+
+Una entrada por cada uso. La última columna es la que vale: cómo lo comprobaron.
+
+| # | Qué pedí (el texto exacto) | Qué salió (un fragmento) | Qué acepté, corregí o rechacé, y por qué | Cómo lo comprobé |
+|---|---|---|---|---|
+| 1 | "Tengo mi función columna en Python para sacar los números de Arecibo pero me están dando valores raros como 14 en los elementos del ADN, ¿qué estoy haciendo mal?" | "Revisa si estás invirtiendo la lista de bits con [::-1]. En Arecibo los bits más significativos van arriba, así que debes leer de arriba hacia abajo sin invertir." | Acepté quitar el `[::-1]` que yo había puesto pensando que se leía de abajo hacia arriba, porque al invertir la lista se volteaba el peso de las potencias de 2. | Corrí `leer_numero(columna(bits, 23, j, 0, 3))` y `zoom(bits, 'elementos')` en Colab: salieron exactos del 1 al 10 y los elementos `1, 6, 7, 8, 15` (H, C, N, O, P). |
+| 2 | "¿Cómo planteo el caso base y el paso recursivo de a_base_rec(n, b) para convertir un decimal n a base b sin usar ciclos?" | "Si n < b, devuelve [n]. En otro caso, llama a a_base_rec(n // b, b) + [n % b] para ir acumulando los residuos al final." | Acepté la estructura recursiva, pero corregí la forma de explicar la traza de memoria haciendo mi propia tabla de pila llamada por llamada para `1974` en base `6`. | Ejecuté un ciclo `for` con 1 000 números al azar usando `assert a_base_rec(n, b) == a_base_ciclo(n, b)` y `de_base(a_base_rec(n, b), b) == n`; todos pasaron sin error. |
+| 3 | "Me pasaron este archivo recibido.txt con 182 bits de otro grupo en clase, ayúdame a ver qué dice y en qué base está." | "La cadena tiene 150 caracteres... parece texto codificado en ASCII o UTF-16, al traducirlo salen caracteres especiales sin sentido..." | Rechacé por completo la respuesta porque contó mal el largo (eran 182 bits, no 150) y asumió que era texto humano en ASCII en vez de buscar divisores y paridad. | Usé mis propias funciones: `rectangulos(182)` dio `(13, 14)`. Vi que era ancho 13 + 1 bit de paridad, corrí `filas_danadas(ajeno, 13)` (hallando daño en `[1, 2, 6, 8, 12]`), quité el bit 14 y con `dibujar(limpio, 13)` vi el conteo en base 5. |
+
+## Experimento estrella (sesión 1)
+
+Le di al asistente los 1 679 bits sin decirle qué eran y le pedí que los descifrara.
+
+- **Lo que respondió** (pegar o resumir): Identificó al instante que era el Mensaje de Arecibo enviado en 1974 hacia el cúmulo M13, dio sus dimensiones exactas (73 × 23) y explicó cada una de sus secciones (números del 1 al 10, elementos del ADN, doble hélice, figura humana, sistema solar y radiotelescopio).
+- **¿Descifró o reconoció?** ¿Cómo lo sé? ¿Qué prueba propongo para distinguirlo? Reconoció el mensaje de memoria, no lo descifró calculando divisores ni leyendo bits. Lo sé porque respondió en segundos sin mostrar ningún procedimiento matemático de factorización y dio datos históricos que no están escritos en los bits (como el año 1974 o el nombre del cúmulo M13). Para distinguirlo, la prueba es darle una cadena de bits con la misma estructura matemática pero inventada desde cero (como hice en la contraprueba), donde no pueda tirar de su memoria de internet.
+
+## Contraprueba (sesión 2)
+
+Le di el mensaje de la especie recibida en clase (`recibido.txt`, 182 bits) (que no está en internet) y le pedí que lo tradujera.
+
+- **Lo que dijo:** Se equivocó contando el total de bits (dijo que eran 150), no detectó que la cuadrícula era de 13 × 14 ni que tenía un bit de paridad al final de cada fila, y aseguró que eran datos corruptos o texto en codificación ASCII/UTF-16 mostrando símbolos aleatorios.
+- **Lo que de verdad decía:** (según el contrato de lectura que reveló esa especie): Al quitarle el bit 14 de paridad a cada fila, quedaba un cuadrado de 13 × 13 (169 bits) escrito en base 5 (en las primeras filas se veía el conteo 1, 2, 3, 4 en bloques de 3 bits y luego saltaba a 10), seguido de una fila vacía y un dibujo abajo que quedó algo borroso porque el ruido dañó las filas [8, 12] y la paridad no corrige errores.
+- **¿Tradujo con seguridad algo que no estaba ahí?** Sí. Inventó que el archivo medía 150 bits y asumió con seguridad que estaba codificado en tablas de texto humanas (ASCII/UTF-16), sacando caracteres que no tenían nada que ver con el mensaje real.
+
+## Conclusión (cinco líneas)
+
+Aprendí que el asistente no "razona" desde cero frente a una cadena de ceros y unos, sino que reconoce patrones que ya vio millones de veces en internet; por eso acierta de inmediato con Arecibo, pero falla por completo cuando le doy un mensaje inédito de 182 bits creado en clase. En programación es muy útil para destrabar dudas puntuales de sintaxis o estructura (como armar el caso base de una recursión o revisar por qué una lista sale invertida), pero nunca se le
